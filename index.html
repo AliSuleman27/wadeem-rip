@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+  .scene { position: relative; width: 600px; height: 500px; background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); border-radius: 20px; border: 2px solid #333; overflow: hidden; }
+  
+  /* Stars */
+  .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite alternate; }
+  .star:nth-child(1) { width: 3px; height: 3px; top: 30px; left: 50px; }
+  .star:nth-child(2) { width: 2px; height: 2px; top: 60px; left: 200px; animation-delay: 0.5s; }
+  .star:nth-child(3) { width: 3px; height: 3px; top: 20px; left: 400px; animation-delay: 1s; }
+  .star:nth-child(4) { width: 2px; height: 2px; top: 80px; left: 500px; animation-delay: 1.5s; }
+  .star:nth-child(5) { width: 2px; height: 2px; top: 45px; left: 320px; }
+  @keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
+  
+  /* Cable from top */
+  .cable { position: absolute; top: 0; left: 290px; width: 6px; height: 160px; background: linear-gradient(90deg, #333, #555, #333); border-radius: 3px; }
+  .plug { position: absolute; top: 150px; left: 280px; width: 26px; height: 20px; background: #444; border-radius: 0 0 5px 5px; border: 2px solid #555; }
+  
+  /* Wadeem (robot hanging) */
+  .wadeem { position: absolute; top: 165px; left: 255px; text-align: center; animation: swing 3s ease-in-out infinite; transform-origin: top center; }
+  @keyframes swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  .robot-head { width: 50px; height: 45px; background: #4a9eff; border-radius: 12px; margin: 0 auto; position: relative; border: 2px solid #3a7ecc; }
+  .robot-eye { position: absolute; width: 10px; height: 10px; background: white; border-radius: 50%; top: 12px; }
+  .robot-eye.left { left: 8px; }
+  .robot-eye.right { right: 8px; }
+  .robot-eye::after { content: ''; position: absolute; width: 5px; height: 5px; background: #1a1a2e; border-radius: 50%; top: 3px; left: 3px; }
+  .robot-mouth { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 20px; height: 8px; border: 2px solid white; border-top: none; border-radius: 0 0 10px 10px; }
+  .robot-body { width: 45px; height: 50px; background: #4a9eff; border-radius: 8px; margin: 3px auto; border: 2px solid #3a7ecc; position: relative; }
+  .robot-body::after { content: '⚡'; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+  .robot-arm { position: absolute; width: 12px; height: 35px; background: #4a9eff; border-radius: 6px; top: 5px; border: 2px solid #3a7ecc; }
+  .robot-arm.left { left: -15px; transform: rotate(15deg); }
+  .robot-arm.right { right: -15px; transform: rotate(-15deg); }
+  .robot-leg { position: absolute; width: 14px; height: 30px; background: #4a9eff; border-radius: 6px; bottom: -28px; border: 2px solid #3a7ecc; }
+  .robot-leg.left { left: 5px; }
+  .robot-leg.right { right: 5px; }
+  
+  /* X eyes for dead */
+  .dead-eye { position: absolute; top: 10px; font-size: 14px; font-weight: bold; color: white; }
+  .dead-eye.left { left: 6px; }
+  .dead-eye.right { right: 6px; }
+  
+  /* Wadeem label */
+  .wadeem-label { color: #ff6b6b; font-size: 11px; font-weight: bold; margin-top: 32px; text-shadow: 0 0 10px rgba(255,107,107,0.5); }
+  
+  /* Speech bubble from wadeem */
+  .speech { position: absolute; top: 130px; left: 340px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 6px 10px; color: #ccc; font-size: 10px; max-width: 140px; backdrop-filter: blur(5px); }
+  .speech::before { content: ''; position: absolute; left: -8px; top: 10px; border: 4px solid transparent; border-right-color: rgba(255,255,255,0.2); }
+  
+  /* Talha (left spectator) */
+  .talha { position: absolute; bottom: 50px; left: 60px; text-align: center; }
+  .person-head { width: 35px; height: 35px; background: #ffd93d; border-radius: 50%; margin: 0 auto; position: relative; }
+  .person-body { width: 40px; height: 45px; background: #6c5ce7; border-radius: 10px 10px 5px 5px; margin: 3px auto; }
+  .person-label { color: #ffd93d; font-size: 11px; font-weight: bold; margin-top: 5px; }
+  .popcorn { font-size: 22px; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); }
+  .emoji-face { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); font-size: 14px; }
+  
+  /* Omer (right spectator) */
+  .omer { position: absolute; bottom: 50px; right: 60px; text-align: center; }
+  .omer .person-body { background: #00b894; }
+  .omer .person-label { color: #00b894; }
+  
+  /* Abdur Rahman */
+  .abdur { position: absolute; bottom: 50px; left: 200px; text-align: center; }
+  .abdur .person-body { background: #e17055; }
+  .abdur .person-label { color: #e17055; font-size: 10px; }
+  
+  /* Saad */
+  .saad { position: absolute; bottom: 50px; right: 190px; text-align: center; }
+  .saad .person-body { background: #fdcb6e; }
+  .saad .person-label { color: #fdcb6e; }
+  
+  /* Title */
+  .title { position: absolute; top: 12px; width: 100%; text-align: center; color: #ff6b6b; font-size: 16px; font-weight: bold; text-shadow: 0 0 15px rgba(255,107,107,0.5); letter-spacing: 2px; }
+  .subtitle { position: absolute; bottom: 15px; width: 100%; text-align: center; color: #666; font-size: 10px; font-style: italic; }
+  
+  /* RIP stone */
+  .rip { position: absolute; bottom: 45px; left: 50%; transform: translateX(-50%); }
+  .tombstone { width: 60px; height: 70px; background: #555; border-radius: 30px 30px 0 0; position: relative; border: 2px solid #777; }
+  .tombstone::after { content: 'RIP\a⚡🤖'; white-space: pre; position: absolute; top: 12px; left: 50%; transform: translateX(-50%); color: #aaa; font-size: 11px; font-weight: bold; text-align: center; }
+  .ground { position: absolute; bottom: 40px; left: 0; right: 0; height: 12px; background: #2d3436; }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+  
+  <div class="title">WADEEM KA ANJAAM 🪦</div>
+  
+  <div class="cable"></div>
+  <div class="plug"></div>
+  
+  <div class="wadeem">
+    <div class="robot-head">
+      <div class="dead-eye left">✕</div>
+      <div class="dead-eye right">✕</div>
+      <div class="robot-mouth"></div>
+    </div>
+    <div class="robot-body" style="position:relative;">
+      <div class="robot-arm left"></div>
+      <div class="robot-arm right"></div>
+      <div class="robot-leg left"></div>
+      <div class="robot-leg right"></div>
+    </div>
+    <div class="wadeem-label">WADEEM 🤖💀</div>
+  </div>
+  
+  <div class="speech">"sehri 5:09 pe khatam hai bhai trust me" 😭</div>
+  
+  <div class="ground"></div>
+  
+  <div class="talha">
+    <div class="popcorn">🍿</div>
+    <div class="person-head"><div class="emoji-face">😂</div></div>
+    <div class="person-body"></div>
+    <div class="person-label">Talha</div>
+  </div>
+  
+  <div class="omer">
+    <div class="popcorn">🍿</div>
+    <div class="person-head"><div class="emoji-face">💀</div></div>
+    <div class="person-body"></div>
+    <div class="person-label">Omer</div>
+  </div>
+  
+  <div class="abdur">
+    <div class="popcorn">📱</div>
+    <div class="person-head"><div class="emoji-face">😭</div></div>
+    <div class="person-body"></div>
+    <div class="person-label">Abdur</div>
+  </div>
+  
+  <div class="saad">
+    <div class="popcorn">🪦</div>
+    <div class="person-head"><div class="emoji-face">😅</div></div>
+    <div class="person-body"></div>
+    <div class="person-label">Saad</div>
+  </div>
+  
+  <div class="subtitle">cause of death: told everyone sehri ended 15 min early in Ramadan 💀</div>
+</div>
+</body>
+</html>
